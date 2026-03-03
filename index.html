@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Lesson 6: Web Storage API</title>
+    <style>
+        body { 
+            font-family: sans-serif; 
+            background: #f0f2f5; 
+            display: flex; 
+            justify-content: center; 
+            padding: 40px; 
+            transition: 0.3s;
+        }
+
+        body.dark {
+            background: #1e1e1e;
+            color: white;
+        }
+
+        .app-card { 
+            background: white; 
+            padding: 20px; 
+            border-radius: 12px; 
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1); 
+            width: 400px; 
+        }
+
+        body.dark .app-card {
+            background: #2c2c2c;
+        }
+
+        .input-group { 
+            display: flex; 
+            gap: 10px; 
+            margin-bottom: 20px; 
+        }
+
+        input { 
+            flex: 1; 
+            padding: 10px; 
+            border: 1px solid #ddd; 
+            border-radius: 6px; 
+        }
+
+        button { 
+            padding: 10px 15px; 
+            cursor: pointer; 
+            background: #007bff; 
+            color: white; 
+            border: none; 
+            border-radius: 6px; 
+        }
+
+        ul { 
+            list-style: none; 
+            padding: 0; 
+        }
+
+        li { 
+            background: #f9f9f9; 
+            margin-bottom: 8px; 
+            padding: 10px; 
+            border-radius: 6px; 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            border-left: 4px solid #007bff; 
+            cursor: pointer;
+        }
+
+        body.dark li {
+            background: #3a3a3a;
+        }
+
+        li.completed {
+            text-decoration: line-through;
+            opacity: 0.6;
+        }
+
+        .delete-btn { 
+            background: #ff4d4d; 
+            font-size: 12px; 
+            padding: 5px 10px; 
+        }
+
+        .storage-info { 
+            font-size: 12px; 
+            color: #666; 
+            margin-top: 15px; 
+            border-top: 1px solid #eee; 
+            padding-top: 10px; 
+        }
+    </style>
+</head>
+<body>
+
+    <div class="app-card">
+        <h2>My Persist List 📝</h2>
+
+        <div class="input-group">
+            <input type="text" id="taskInput" placeholder="Что нужно сделать?">
+            <button onclick="addTask()">Добавить</button>
+        </div>
+        
+        <ul id="taskList"></ul>
+
+        <div class="storage-info">
+            Статус хранилища: <span id="storageStatus">Активно</span>
+        </div>
+
+        <div id="stats"></div>
+        <div id="lastVisit"></div>
+        <button id="themeToggle" style="width:100%; margin-top:10px;">
+            Сменить тему
+        </button>
+
+        <button onclick="clearStorage()" 
+                style="background: #6c757d; width: 100%; margin-top: 10px;">
+            Очистить всё
+        </button>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
